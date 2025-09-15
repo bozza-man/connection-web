@@ -10,6 +10,7 @@ import { ConnectionManager } from './components/ConnectionManager.jsx'
 import { AnalyticsDashboard } from './components/AnalyticsDashboard.jsx'
 import { TopInfluencers } from './components/TopInfluencers.jsx'
 import { NetworkStats } from './components/NetworkStats.jsx'
+import { SocialIntegration } from './components/SocialIntegration.jsx'
 import { Network, Users, BarChart3, TrendingUp, Globe } from 'lucide-react'
 import './App.css'
 
@@ -107,7 +108,7 @@ function App() {
       {/* Main Content */}
       <main className="container mx-auto px-4 py-8">
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="grid w-full grid-cols-5 lg:w-fit lg:grid-cols-5">
+          <TabsList className="grid w-full grid-cols-6 lg:w-fit lg:grid-cols-6">
             <TabsTrigger value="network" className="flex items-center space-x-2">
               <Globe className="h-4 w-4" />
               <span>Network</span>
@@ -119,6 +120,10 @@ function App() {
             <TabsTrigger value="connections" className="flex items-center space-x-2">
               <Network className="h-4 w-4" />
               <span>Connections</span>
+            </TabsTrigger>
+            <TabsTrigger value="social" className="flex items-center space-x-2">
+              <Users className="h-4 w-4" />
+              <span>Social</span>
             </TabsTrigger>
             <TabsTrigger value="analytics" className="flex items-center space-x-2">
               <BarChart3 className="h-4 w-4" />
@@ -180,6 +185,11 @@ function App() {
           {/* Connections Management Tab */}
           <TabsContent value="connections" className="space-y-6">
             <ConnectionManager onConnectionChange={refreshData} />
+          </TabsContent>
+
+          {/* Social Integration Tab */}
+          <TabsContent value="social" className="space-y-6">
+            <SocialIntegration userId="demo_user" onConnectionsUpdated={refreshData} />
           </TabsContent>
 
           {/* Analytics Tab */}

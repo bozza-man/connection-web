@@ -8,12 +8,15 @@ import { initSentry, addSentryToContext, captureApiError } from './lib/sentry';
 import { usersRouter } from './routes/users';
 import { connectionsRouter } from './routes/connections';
 import { analysisRouter } from './routes/analysis';
+import { socialRouter } from './routes/social';
 
 // Environment interface
 interface Env {
   DB: D1Database;
   SENTRY_DSN?: string;
   ENVIRONMENT?: string;
+  LINKEDIN_CLIENT_ID?: string;
+  LINKEDIN_CLIENT_SECRET?: string;
 }
 
 // Initialize Hono app
@@ -49,6 +52,7 @@ app.get('/', (c) => {
 app.route('/api/users', usersRouter);
 app.route('/api/connections', connectionsRouter);
 app.route('/api/analysis', analysisRouter);
+app.route('/api/social', socialRouter);
 
 // 404 handler
 app.notFound((c) => {
