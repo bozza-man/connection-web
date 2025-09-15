@@ -2,7 +2,7 @@ import { Hono } from 'hono';
 import { cors } from 'hono/cors';
 import { logger } from 'hono/logger';
 import { prettyJSON } from 'hono/pretty-json';
-import * as Sentry from '@sentry/cloudflare';
+import { initSentry, addSentryToContext, captureApiError } from './lib/sentry';
 
 // Import route handlers
 import { usersRouter } from './routes/users';
@@ -30,12 +30,8 @@ app.use('*', cors({
 
 // Initialize Sentry
 app.use('*', async (c, next) => {
-  if (c.env.SENTRY_DSN) {
-    Sentry.init({
-      dsn: c.env.SENTRY_DSN,
-      environment: c.env.ENVIRONMENT || 'development',
-    });
-  }
+  const sentry = initSentry(c.req.raw, c.env, c.executionCtx);
+  addSentryToContext(c, sentry);
   await next();
 });
 
@@ -63,8 +59,12 @@ app.notFound((c) => {
 app.onError((err, c) => {
   console.error('API Error:', err);
   
-  if (c.env.SENTRY_DSN) {
-    Sentry.captureException(err);
+  const sentry = c.get('sentry');
+  if (sentry) {
+    captureApiError(sentry, err, {
+      endpoint: c.req.path,
+      method: c.req.method,
+    });
   }
   
   return c.json({

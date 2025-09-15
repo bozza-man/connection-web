@@ -2,6 +2,7 @@ name = "connection-web-api"
 main = "src/index.ts"
 compatibility_date = "2024-09-15"
 compatibility_flags = ["nodejs_compat"]
+account_id = "0b0ee2b5eaf1fb8a2612e40ab6488052"
 
 [env.production]
 name = "connection-web-api"
@@ -13,20 +14,17 @@ name = "connection-web-api-staging"
 [[d1_databases]]
 binding = "DB"
 database_name = "connection-web-db"
-database_id = "your-database-id-here"
+database_id = "ff6065bf-92fd-48ab-965e-d950729e33f8"
 
 # Environment variables
 [vars]
 ENVIRONMENT = "development"
 API_VERSION = "v1"
+SENTRY_DSN = "https://96efbf6ec1e26fd21c2c3d8b071ed675@o4509974110732288.ingest.us.sentry.io/4510024923217920"
 
-# CORS configuration
-[cors]
-origins = ["*"]
-methods = ["GET", "POST", "PUT", "DELETE", "OPTIONS"]
-headers = ["Content-Type", "Authorization"]
+# CORS will be handled in the worker code
 
-# Rate limiting
-[limits]
-cpu_ms = 50
-memory_mb = 128
+# Rate limiting - CPU limits not available on free plan
+# [limits]
+# cpu_ms = 50
+# memory_mb = 128
