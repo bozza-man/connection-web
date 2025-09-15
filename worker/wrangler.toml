@@ -1,0 +1,32 @@
+name = "connection-web-api"
+main = "src/index.ts"
+compatibility_date = "2024-09-15"
+compatibility_flags = ["nodejs_compat"]
+
+[env.production]
+name = "connection-web-api"
+
+[env.staging]
+name = "connection-web-api-staging"
+
+# D1 Database configuration
+[[d1_databases]]
+binding = "DB"
+database_name = "connection-web-db"
+database_id = "your-database-id-here"
+
+# Environment variables
+[vars]
+ENVIRONMENT = "development"
+API_VERSION = "v1"
+
+# CORS configuration
+[cors]
+origins = ["*"]
+methods = ["GET", "POST", "PUT", "DELETE", "OPTIONS"]
+headers = ["Content-Type", "Authorization"]
+
+# Rate limiting
+[limits]
+cpu_ms = 50
+memory_mb = 128

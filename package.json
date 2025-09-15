@@ -1,0 +1,56 @@
+{
+  "name": "connection-web",
+  "version": "1.0.0",
+  "description": "A social network analysis application for mapping and visualizing friend connections",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:frontend\" \"npm run dev:worker\"",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:worker": "cd worker && npm run dev",
+    "build": "npm run build:frontend && npm run build:worker",
+    "build:frontend": "cd frontend && npm run build",
+    "build:worker": "cd worker && npm run build",
+    "deploy": "npm run deploy:frontend && npm run deploy:worker",
+    "deploy:frontend": "cd frontend && npm run deploy",
+    "deploy:worker": "cd worker && npm run deploy",
+    "test": "npm run test:frontend && npm run test:worker",
+    "test:frontend": "cd frontend && npm test",
+    "test:worker": "cd worker && npm test",
+    "lint": "eslint . --ext .js,.jsx,.ts,.tsx",
+    "format": "prettier --write ."
+  },
+  "keywords": [
+    "social-network-analysis",
+    "graph-visualization",
+    "centrality-analysis",
+    "network-mapping",
+    "d3js",
+    "cloudflare-workers"
+  ],
+  "author": "bozza-man",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bozza-man/connection-web.git"
+  },
+  "bugs": {
+    "url": "https://github.com/bozza-man/connection-web/issues"
+  },
+  "homepage": "https://github.com/bozza-man/connection-web#readme",
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "concurrently": "^8.2.0",
+    "eslint": "^8.45.0",
+    "eslint-config-prettier": "^9.0.0",
+    "eslint-plugin-react": "^7.33.0",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "prettier": "^3.0.0",
+    "typescript": "^5.1.0"
+  },
+  "workspaces": [
+    "frontend",
+    "worker"
+  ]
+}

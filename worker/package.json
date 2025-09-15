@@ -1,0 +1,40 @@
+{
+  "name": "connection-web-worker",
+  "version": "1.0.0",
+  "description": "Cloudflare Worker API for Connection Web application",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "build": "tsc",
+    "test": "jest",
+    "lint": "eslint src --ext .ts",
+    "format": "prettier --write src"
+  },
+  "keywords": [
+    "cloudflare-workers",
+    "api",
+    "social-network-analysis",
+    "graph-algorithms"
+  ],
+  "author": "bozza-man",
+  "license": "MIT",
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20240909.0",
+    "@types/jest": "^29.5.5",
+    "@typescript-eslint/eslint-plugin": "^6.7.0",
+    "@typescript-eslint/parser": "^6.7.0",
+    "eslint": "^8.49.0",
+    "jest": "^29.7.0",
+    "prettier": "^3.0.3",
+    "typescript": "^5.2.2",
+    "wrangler": "^3.57.0"
+  },
+  "dependencies": {
+    "@hono/zod-validator": "^0.7.2",
+    "@sentry/cloudflare": "^8.0.0",
+    "hono": "^4.5.0",
+    "nanoid": "^5.1.5",
+    "zod": "^4.1.8"
+  }
+}
