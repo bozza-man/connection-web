@@ -11,6 +11,8 @@ import { AnalyticsDashboard } from './components/AnalyticsDashboard.jsx'
 import { TopInfluencers } from './components/TopInfluencers.jsx'
 import { NetworkStats } from './components/NetworkStats.jsx'
 import { SocialIntegration } from './components/SocialIntegration.jsx'
+import TwitterIntegration from './components/TwitterIntegration.jsx'
+import CrossPlatformMatcher from './components/CrossPlatformMatcher.jsx'
 import { Network, Users, BarChart3, TrendingUp, Globe } from 'lucide-react'
 import './App.css'
 
@@ -189,7 +191,30 @@ function App() {
 
           {/* Social Integration Tab */}
           <TabsContent value="social" className="space-y-6">
-            <SocialIntegration userId="demo_user" onConnectionsUpdated={refreshData} />
+            <Tabs defaultValue="overview" className="space-y-4">
+              <TabsList className="grid w-full grid-cols-4">
+                <TabsTrigger value="overview">Overview</TabsTrigger>
+                <TabsTrigger value="linkedin">LinkedIn</TabsTrigger>
+                <TabsTrigger value="twitter">Twitter</TabsTrigger>
+                <TabsTrigger value="matching">Cross-Platform</TabsTrigger>
+              </TabsList>
+              
+              <TabsContent value="overview">
+                <SocialIntegration userId="demo_user" onConnectionsUpdated={refreshData} />
+              </TabsContent>
+              
+              <TabsContent value="linkedin">
+                <SocialIntegration userId="demo_user" onConnectionsUpdated={refreshData} />
+              </TabsContent>
+              
+              <TabsContent value="twitter">
+                <TwitterIntegration userId="demo_user" />
+              </TabsContent>
+              
+              <TabsContent value="matching">
+                <CrossPlatformMatcher userId="demo_user" />
+              </TabsContent>
+            </Tabs>
           </TabsContent>
 
           {/* Analytics Tab */}

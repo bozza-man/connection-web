@@ -9,6 +9,7 @@ import { usersRouter } from './routes/users';
 import { connectionsRouter } from './routes/connections';
 import { analysisRouter } from './routes/analysis';
 import { socialRouter } from './routes/social';
+import { twitter } from './routes/twitter';
 
 // Environment interface
 interface Env {
@@ -17,6 +18,8 @@ interface Env {
   ENVIRONMENT?: string;
   LINKEDIN_CLIENT_ID?: string;
   LINKEDIN_CLIENT_SECRET?: string;
+  TWITTER_CLIENT_ID?: string;
+  TWITTER_CLIENT_SECRET?: string;
 }
 
 // Initialize Hono app
@@ -53,6 +56,7 @@ app.route('/api/users', usersRouter);
 app.route('/api/connections', connectionsRouter);
 app.route('/api/analysis', analysisRouter);
 app.route('/api/social', socialRouter);
+app.route('/api/twitter', twitter);
 
 // 404 handler
 app.notFound((c) => {
