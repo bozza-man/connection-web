@@ -39,8 +39,10 @@ export class SocialAuthManager {
     // Initialize LinkedIn connector
     this.connectors.set('linkedin', new LinkedInConnector());
     
+    // Initialize Twitter connector
+    // Note: TwitterConnector will be initialized separately due to different constructor
+    
     // Future connectors will be added here
-    // this.connectors.set('twitter', new TwitterConnector());
     // this.connectors.set('github', new GitHubConnector());
   }
 

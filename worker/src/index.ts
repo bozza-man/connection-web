@@ -10,6 +10,8 @@ import { connectionsRouter } from './routes/connections';
 import { analysisRouter } from './routes/analysis';
 import { socialRouter } from './routes/social';
 import { twitter } from './routes/twitter';
+import { github } from './routes/github';
+import { instagram } from './routes/instagram';
 
 // Environment interface
 interface Env {
@@ -20,6 +22,10 @@ interface Env {
   LINKEDIN_CLIENT_SECRET?: string;
   TWITTER_CLIENT_ID?: string;
   TWITTER_CLIENT_SECRET?: string;
+  GITHUB_CLIENT_ID?: string;
+  GITHUB_CLIENT_SECRET?: string;
+  INSTAGRAM_CLIENT_ID?: string;
+  INSTAGRAM_CLIENT_SECRET?: string;
 }
 
 // Initialize Hono app
@@ -57,6 +63,8 @@ app.route('/api/connections', connectionsRouter);
 app.route('/api/analysis', analysisRouter);
 app.route('/api/social', socialRouter);
 app.route('/api/twitter', twitter);
+app.route('/api/github', github);
+app.route('/api/instagram', instagram);
 
 // 404 handler
 app.notFound((c) => {

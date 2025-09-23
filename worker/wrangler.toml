@@ -23,8 +23,12 @@ API_VERSION = "v1"
 SENTRY_DSN = "https://96efbf6ec1e26fd21c2c3d8b071ed675@o4509974110732288.ingest.us.sentry.io/4510024923217920"
 LINKEDIN_CLIENT_ID = "demo_client_id"
 LINKEDIN_CLIENT_SECRET = "demo_client_secret"
-TWITTER_CLIENT_ID = "demo_twitter_client_id"
-TWITTER_CLIENT_SECRET = "demo_twitter_client_secret"
+TWITTER_CLIENT_ID = "qL6HuiopH6Zpt1CEH0ljdih7s"
+TWITTER_CLIENT_SECRET = "0BZ3ESKGzrSDUKd1TaIdaJ5PbGPzDl3JbI3c31bozIc3f2Ub6P"
+GITHUB_CLIENT_ID = "placeholder_github_client_id"
+GITHUB_CLIENT_SECRET = "placeholder_github_client_secret"
+INSTAGRAM_CLIENT_ID = "placeholder_instagram_client_id"
+INSTAGRAM_CLIENT_SECRET = "placeholder_instagram_client_secret"
 
 # CORS will be handled in the worker code
 

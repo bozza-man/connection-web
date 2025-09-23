@@ -12,7 +12,10 @@ import { TopInfluencers } from './components/TopInfluencers.jsx'
 import { NetworkStats } from './components/NetworkStats.jsx'
 import { SocialIntegration } from './components/SocialIntegration.jsx'
 import TwitterIntegration from './components/TwitterIntegration.jsx'
+import GitHubIntegration from './components/GitHubIntegration.jsx'
+import InstagramIntegration from './components/InstagramIntegration.jsx'
 import CrossPlatformMatcher from './components/CrossPlatformMatcher.jsx'
+import EnhancedCrossPlatformMatcher from './components/EnhancedCrossPlatformMatcher.jsx'
 import { Network, Users, BarChart3, TrendingUp, Globe } from 'lucide-react'
 import './App.css'
 
@@ -192,10 +195,12 @@ function App() {
           {/* Social Integration Tab */}
           <TabsContent value="social" className="space-y-6">
             <Tabs defaultValue="overview" className="space-y-4">
-              <TabsList className="grid w-full grid-cols-4">
+              <TabsList className="grid w-full grid-cols-6">
                 <TabsTrigger value="overview">Overview</TabsTrigger>
                 <TabsTrigger value="linkedin">LinkedIn</TabsTrigger>
                 <TabsTrigger value="twitter">Twitter</TabsTrigger>
+                <TabsTrigger value="github">GitHub</TabsTrigger>
+                <TabsTrigger value="instagram">Instagram</TabsTrigger>
                 <TabsTrigger value="matching">Cross-Platform</TabsTrigger>
               </TabsList>
               
@@ -211,8 +216,16 @@ function App() {
                 <TwitterIntegration userId="demo_user" />
               </TabsContent>
               
+              <TabsContent value="github">
+                <GitHubIntegration userId="demo_user" />
+              </TabsContent>
+              
+              <TabsContent value="instagram">
+                <InstagramIntegration userId="demo_user" />
+              </TabsContent>
+              
               <TabsContent value="matching">
-                <CrossPlatformMatcher userId="demo_user" />
+                <EnhancedCrossPlatformMatcher userId="demo_user" />
               </TabsContent>
             </Tabs>
           </TabsContent>
